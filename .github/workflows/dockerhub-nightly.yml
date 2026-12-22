@@ -12,7 +12,7 @@ env:
 
 jobs:
   check-recent-commits:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     outputs:
       should_build: ${{ steps.commit-check.outputs.should_build }}
     steps:
@@ -45,7 +45,7 @@ jobs:
   build-and-push:
     needs: check-recent-commits
     if: needs.check-recent-commits.outputs.should_build == 'true'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     permissions:
       contents: read
     strategy:
