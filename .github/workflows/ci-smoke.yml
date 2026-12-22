@@ -10,7 +10,7 @@ on:
 jobs:
   sayhello-build-run:
     name: Sayhello Build and Run
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - name: Checkout
         uses: actions/checkout@v5
@@ -34,7 +34,7 @@ jobs:
 
   frontend-build:
     name: Frontend Build
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     defaults:
       run:
         working-directory: ui/frontend
